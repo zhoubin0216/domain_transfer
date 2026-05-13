@@ -1,0 +1,138 @@
+{
+  "npz_checks": [
+    {
+      "domain": "western",
+      "scale": "h",
+      "model": "cnn",
+      "num_feature_rows": 9364,
+      "feature_dim": 512,
+      "num_labels": 9364,
+      "num_filenames": 9364,
+      "num_paintings": 531,
+      "total_patches_from_csv": 9364,
+      "feature_rows_match_csv": true
+    },
+    {
+      "domain": "western",
+      "scale": "h",
+      "model": "vit",
+      "num_feature_rows": 9364,
+      "feature_dim": 192,
+      "num_labels": 9364,
+      "num_filenames": 9364,
+      "num_paintings": 531,
+      "total_patches_from_csv": 9364,
+      "feature_rows_match_csv": true
+    },
+    {
+      "domain": "western",
+      "scale": "l",
+      "model": "cnn",
+      "num_feature_rows": 2416,
+      "feature_dim": 512,
+      "num_labels": 2416,
+      "num_filenames": 2416,
+      "num_paintings": 531,
+      "total_patches_from_csv": 2416,
+      "feature_rows_match_csv": true
+    },
+    {
+      "domain": "western",
+      "scale": "l",
+      "model": "vit",
+      "num_feature_rows": 2416,
+      "feature_dim": 192,
+      "num_labels": 2416,
+      "num_filenames": 2416,
+      "num_paintings": 531,
+      "total_patches_from_csv": 2416,
+      "feature_rows_match_csv": true
+    },
+    {
+      "domain": "chinese",
+      "scale": "h",
+      "model": "cnn",
+      "num_feature_rows": 16011,
+      "feature_dim": 512,
+      "num_labels": 16011,
+      "num_filenames": 16011,
+      "num_paintings": 512,
+      "total_patches_from_csv": 16011,
+      "feature_rows_match_csv": true
+    },
+    {
+      "domain": "chinese",
+      "scale": "h",
+      "model": "vit",
+      "num_feature_rows": 16011,
+      "feature_dim": 192,
+      "num_labels": 16011,
+      "num_filenames": 16011,
+      "num_paintings": 512,
+      "total_patches_from_csv": 16011,
+      "feature_rows_match_csv": true
+    },
+    {
+      "domain": "chinese",
+      "scale": "l",
+      "model": "cnn",
+      "num_feature_rows": 6415,
+      "feature_dim": 512,
+      "num_labels": 6415,
+      "num_filenames": 6415,
+      "num_paintings": 512,
+      "total_patches_from_csv": 6415,
+      "feature_rows_match_csv": true
+    },
+    {
+      "domain": "chinese",
+      "scale": "l",
+      "model": "vit",
+      "num_feature_rows": 6415,
+      "feature_dim": 192,
+      "num_labels": 6415,
+      "num_filenames": 6415,
+      "num_paintings": 512,
+      "total_patches_from_csv": 6415,
+      "feature_rows_match_csv": true
+    }
+  ],
+  "domain_overview": {
+    "western": {
+      "num_paintings": 531,
+      "classes": [
+        "Baroque",
+        "Impressionism",
+        "Post_Impressionism",
+        "Romanticism"
+      ],
+      "class_counts": {
+        "Baroque": 49,
+        "Impressionism": 225,
+        "Post_Impressionism": 111,
+        "Romanticism": 146
+      },
+      "same_paintings_in_h_and_l": true,
+      "high_total_patches": 9364,
+      "low_total_patches": 2416
+    },
+    "chinese": {
+      "num_paintings": 512,
+      "classes": [
+        "Ming",
+        "Qing",
+        "Song",
+        "Yuan"
+      ],
+      "class_counts": {
+        "Ming": 182,
+        "Qing": 200,
+        "Song": 49,
+        "Yuan": 81
+      },
+      "same_paintings_in_h_and_l": true,
+      "high_total_patches": 16011,
+      "low_total_patches": 6415
+    }
+  }
+}

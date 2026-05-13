@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.idea/
+.vscode/
+.ipynb_checkpoints/
+
+# Outputs
+outputs/baselines/
+outputs/zero_shot/
+outputs/transfer/
+outputs/summary/
+
+# Large model files
+*.pt
+*.pth
+*.ckpt
