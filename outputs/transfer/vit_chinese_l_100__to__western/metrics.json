@@ -1,0 +1,93 @@
+{
+  "run_name": "vit_chinese_l_100__to__western",
+  "model": "vit",
+  "source_domain": "chinese",
+  "target_domain": "western",
+  "source_experiment_name": "vit_chinese_l_100",
+  "scale": "l",
+  "normalization": "source_train_mean_std",
+  "data_summary": {
+    "num_train_patches": 1913,
+    "num_test_patches": 503,
+    "num_train_paintings": 424,
+    "num_test_paintings": 107,
+    "target_class_names": [
+      "Baroque",
+      "Impressionism",
+      "Post_Impressionism",
+      "Romanticism"
+    ]
+  },
+  "train_patch_metrics": {
+    "accuracy": 0.6100365917407213,
+    "macro_f1": 0.5749249742177951,
+    "per_class_accuracy": {
+      "Baroque": 0.2606060606060606,
+      "Impressionism": 0.7837837837837838,
+      "Post_Impressionism": 0.6437346437346437,
+      "Romanticism": 0.5823529411764706
+    },
+    "confusion_matrix": [
+      [
+        86,
+        78,
+        12,
+        154
+      ],
+      [
+        9,
+        522,
+        56,
+        79
+      ],
+      [
+        2,
+        116,
+        262,
+        27
+      ],
+      [
+        25,
+        161,
+        27,
+        297
+      ]
+    ]
+  },
+  "test_painting_metrics": {
+    "accuracy": 0.5700934579439252,
+    "macro_f1": 0.5033999277991003,
+    "per_class_accuracy": {
+      "Baroque": 0.2,
+      "Impressionism": 0.7333333333333333,
+      "Post_Impressionism": 0.45454545454545453,
+      "Romanticism": 0.5333333333333333
+    },
+    "confusion_matrix": [
+      [
+        2,
+        2,
+        0,
+        6
+      ],
+      [
+        0,
+        33,
+        3,
+        9
+      ],
+      [
+        0,
+        12,
+        10,
+        0
+      ],
+      [
+        1,
+        11,
+        2,
+        16
+      ]
+    ]
+  }
+}
