@@ -1,0 +1,15 @@
+{
+  "run_name": "cnn_western_l_100__to__chinese",
+  "model": "cnn",
+  "source_domain": "western",
+  "target_domain": "chinese",
+  "source_experiment_name": "cnn_western_l_100",
+  "scale": "l",
+  "source_class_names": [
+    "Baroque",
+    "Impressionism",
+    "Post_Impressionism",
+    "Romanticism"
+  ],
+  "num_target_test_paintings": 103
+}

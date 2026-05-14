@@ -1,0 +1,5 @@
+run_name,model,source_domain,target_domain,source_experiment_name,scale,num_target_test_paintings,top_predicted_source_class,top_predicted_source_class_proportion,top_average_probability_class,top_average_probability
+cnn_chinese_l_100__to__western,cnn,chinese,western,cnn_chinese_l_100,l,107,Qing,0.5420560747663551,Qing,0.48315012491257864
+cnn_western_l_100__to__chinese,cnn,western,chinese,cnn_western_l_100,l,103,Post_Impressionism,0.5825242718446602,Post_Impressionism,0.46676571808888145
+vit_chinese_l_100__to__western,vit,chinese,western,vit_chinese_l_100,l,107,Ming,0.42990654205607476,Ming,0.3794193065421954
+vit_western_h_100__to__chinese,vit,western,chinese,vit_western_h_100,h,103,Baroque,0.5533980582524272,Baroque,0.4822644545230741

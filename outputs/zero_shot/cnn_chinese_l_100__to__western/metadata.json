@@ -1,0 +1,15 @@
+{
+  "run_name": "cnn_chinese_l_100__to__western",
+  "model": "cnn",
+  "source_domain": "chinese",
+  "target_domain": "western",
+  "source_experiment_name": "cnn_chinese_l_100",
+  "scale": "l",
+  "source_class_names": [
+    "Song",
+    "Yuan",
+    "Ming",
+    "Qing"
+  ],
+  "num_target_test_paintings": 107
+}
