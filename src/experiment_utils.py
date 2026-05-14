@@ -102,7 +102,7 @@ def load_feature_bank(domain: str, scale: str, model_type: str):
 
     patch_df = pd.DataFrame(rows)
 
-    # Validate category <-> label is one-to-one
+    # validate category <-> label is one-to-one
     pair_df = patch_df[["category", "label"]].drop_duplicates()
     cat_to_nlabels = pair_df.groupby("category")["label"].nunique()
     label_to_ncats = pair_df.groupby("label")["category"].nunique()
@@ -295,8 +295,8 @@ def compute_classification_metrics(y_true, y_pred, class_names):
 
 def aggregate_patch_probs_to_paintings(patch_probs: np.ndarray, patch_df: pd.DataFrame, class_names):
     """
-    Average softmax probabilities over patches for each painting.
-    Returns one row per painting.
+    Average softmax probabilities over patches for each painting
+    Return one row per painting
     """
     temp = patch_df[["original_filename", "category", "label"]].copy().reset_index(drop=True)
     temp["patch_row_local"] = np.arange(len(temp))

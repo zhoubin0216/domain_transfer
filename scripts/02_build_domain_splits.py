@@ -25,7 +25,7 @@ def build_domain_split(domain: str):
     if names_h != names_l:
         raise ValueError(f"{domain}: high/low mappings do not contain the same paintings")
 
-    # Use high-res mapping as canonical painting list
+    # high-res mapping as canonical painting list
     paintings = df_h[["Original_Filename", "Category"]].copy()
 
     # 80/20 split at painting level
@@ -49,7 +49,7 @@ def build_domain_split(domain: str):
 
     train_10_df = pd.concat(low_label_parts, axis=0).reset_index(drop=True)
 
-    # Sort for reproducibility / readability
+    # sort for reproducibility / readability
     train_df = train_df.sort_values(["Category", "Original_Filename"]).reset_index(drop=True)
     test_df = test_df.sort_values(["Category", "Original_Filename"]).reset_index(drop=True)
     train_10_df = train_10_df.sort_values(["Category", "Original_Filename"]).reset_index(drop=True)
@@ -68,12 +68,12 @@ def build_domain_split(domain: str):
         "train_10pct_class_counts": train_10_df["Category"].value_counts().sort_index().to_dict(),
     }
 
-    # Save json
+    # save json
     out_json = OUT_DIR / f"{domain}_split_seed{RANDOM_SEED}.json"
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump(split, f, ensure_ascii=False, indent=2)
 
-    # Save csvs for readability
+    # save csv
     train_df.to_csv(OUT_DIR / f"{domain}_train_paintings.csv", index=False)
     test_df.to_csv(OUT_DIR / f"{domain}_test_paintings.csv", index=False)
     train_10_df.to_csv(OUT_DIR / f"{domain}_train_10pct_paintings.csv", index=False)

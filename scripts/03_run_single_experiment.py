@@ -107,7 +107,7 @@ def main():
         freeze_feature_extractor=False,
     )
 
-    # --- Train patch-level evaluation ---
+    # train patch-level evaluation
     train_patch_probs = predict_patch_probabilities(
         model=model,
         X=X_train_std,
@@ -121,7 +121,7 @@ def main():
         class_names=class_names,
     )
 
-    # --- Test patch probs, then aggregate to painting-level ---
+    # test patch probs, then aggregate to painting-level 
     test_patch_probs = predict_patch_probabilities(
         model=model,
         X=X_test_std,
@@ -141,15 +141,15 @@ def main():
         class_names=class_names,
     )
 
-    # Save history
+    # save history
     history_path = out_dir / "train_history.csv"
     history_df.to_csv(history_path, index=False)
 
-    # Save predictions
+    # save preds
     test_pred_path = out_dir / "test_image_predictions.csv"
     test_image_df.to_csv(test_pred_path, index=False)
 
-    # Save confusion matrix plots
+    # save confusion matrix 
     plot_confusion_matrix(
         train_patch_metrics["confusion_matrix"],
         class_names=class_names,
@@ -163,7 +163,7 @@ def main():
         save_path=out_dir / "test_painting_confusion.png",
     )
 
-    # Save checkpoint
+    # save checkpoint
     ckpt = {
         "model_state_dict": model.state_dict(),
         "input_dim": input_dim,
@@ -178,7 +178,7 @@ def main():
     ckpt_path = out_dir / "model.pt"
     torch.save(ckpt, ckpt_path)
 
-    # Save metrics json
+    # save metrics json
     metrics = {
         "experiment_name": exp_name,
         "config": vars(args),

@@ -64,7 +64,7 @@ def main():
 
         ckpt = load_checkpoint(ckpt_path)
 
-        # Load target-domain data using same model type and same scale as source best setup
+        # load target-domain data using same model type and same scale as source best setup
         bundle = build_train_test_arrays(
             domain=target_domain,
             scale=scale,
@@ -90,8 +90,7 @@ def main():
         print(f"  test paintings:  {bundle['num_test_paintings']}")
         print(f"  target_class_names: {target_class_names}")
 
-        # IMPORTANT:
-        # Use source normalization because the source-trained feature extractor is reused.
+        # IMPORTANT: use source normalization because source-trained feature extractor is reused
         train_mean = np.array(ckpt["train_mean"], dtype=np.float32)
         train_std = np.array(ckpt["train_std"], dtype=np.float32)
         train_std[train_std < 1e-8] = 1.0
@@ -99,24 +98,24 @@ def main():
         X_train_std = ((X_train - train_mean) / train_std).astype(np.float32)
         X_test_std = ((X_test - train_mean) / train_std).astype(np.float32)
 
-        # Rebuild source model architecture
+        # rebuild source model architecture
         model_obj = MLPClassifier(
             input_dim=ckpt["input_dim"],
             hidden_dim1=ckpt["hidden_dim1"],
             hidden_dim2=ckpt["hidden_dim2"],
-            num_classes=len(ckpt["class_names"]),   # source num classes
+            num_classes=len(ckpt["class_names"]),
             dropout=ckpt["dropout"],
         )
         model_obj.load_state_dict(ckpt["model_state_dict"])
 
-        # Replace the last classifier layer for the target label space
+        # replace last classifier layer for target label space
         hidden_dim2 = ckpt["hidden_dim2"]
         model_obj.classifier = torch.nn.Linear(hidden_dim2, num_target_classes)
 
         device = get_device()
         model_obj.to(device)
 
-        # Reuse source hyperparameters
+        # reuse source hyperparameters
         source_cfg = ckpt["config"]
         epochs = int(source_cfg["epochs"])
         batch_size = int(source_cfg["batch_size"])
@@ -142,7 +141,7 @@ def main():
             freeze_feature_extractor=True,
         )
 
-        # Train patch-level metrics on target training data
+        # train patch-level metrics on target training data
         train_patch_probs = predict_patch_probabilities(
             model=model_obj,
             X=X_train_std,
@@ -156,7 +155,7 @@ def main():
             class_names=target_class_names,
         )
 
-        # Test painting-level metrics on target test data
+        # test painting-level metrics on target test data
         test_patch_probs = predict_patch_probabilities(
             model=model_obj,
             X=X_test_std,
@@ -180,13 +179,13 @@ def main():
         out_dir = TRANSFER_DIR / run_name
         out_dir.mkdir(parents=True, exist_ok=True)
 
-        # Save history
+        # save history
         history_df.to_csv(out_dir / "train_history.csv", index=False)
 
-        # Save target painting-level predictions
+        # save target painting-level preds
         test_image_df.to_csv(out_dir / "test_image_predictions.csv", index=False)
 
-        # Save confusion matrix plots
+        # save confusion matrix 
         plot_confusion_matrix(
             train_patch_metrics["confusion_matrix"],
             class_names=target_class_names,
@@ -200,7 +199,7 @@ def main():
             save_path=out_dir / "test_painting_confusion.png",
         )
 
-        # Save checkpoint
+        # save checkpoint
         transfer_ckpt = {
             "model_state_dict": model_obj.state_dict(),
             "input_dim": ckpt["input_dim"],
@@ -223,7 +222,7 @@ def main():
         }
         torch.save(transfer_ckpt, out_dir / "model.pt")
 
-        # Save metrics json
+        # save metrics json
         metrics = {
             "run_name": run_name,
             "model": model,

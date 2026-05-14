@@ -54,7 +54,7 @@ def main():
             raise ValueError(f"Could not uniquely find same-scale baseline for {run_dir.name}")
         same_scale_row = same_scale_df.iloc[0]
 
-        # Best direct baseline on target domain
+        # best direct baseline on target domain
         best_target_df = best_df[
             (best_df["model"] == model) &
             (best_df["domain"] == target_domain)

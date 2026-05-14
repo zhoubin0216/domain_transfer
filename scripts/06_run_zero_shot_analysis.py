@@ -113,19 +113,19 @@ def main():
         model_obj.to(device)
         model_obj.eval()
 
-        # Load target-domain test patches using the SAME model type and SAME resolution scale
+        # load target-domain test patches using SAME model type and SAME resolution scale
         bundle = build_train_test_arrays(
             domain=target_domain,
             scale=scale,
             model_type=model,
-            train_pct=100,   # test split is the same regardless; 100 is just a convenient entry point
+            train_pct=100,   # test split is the same 
             seed=42,
         )
 
         X_test = bundle["X_test"]
         test_df = bundle["test_df"]
 
-        # Zero-shot uses source normalization because the source classifier is reused directly
+        # zero-shot uses source normalization because source classifier is reused 
         train_mean = np.array(ckpt["train_mean"], dtype=np.float32)
         train_std = np.array(ckpt["train_std"], dtype=np.float32)
         train_std[train_std < 1e-8] = 1.0
@@ -149,11 +149,11 @@ def main():
         out_dir = ZERO_DIR / run_name
         out_dir.mkdir(parents=True, exist_ok=True)
 
-        # Save raw painting-level predictions
+        # save raw painting-level preds
         painting_csv = out_dir / "painting_level_predictions.csv"
         painting_df.to_csv(painting_csv, index=False)
 
-        # 1) Distribution of source-class assignments on target paintings
+        # 1) distribution of source-class on target paintings
         pred_dist = painting_df["pred_category"].value_counts(normalize=True).sort_index()
         pred_dist_csv = out_dir / "predicted_source_class_distribution.csv"
         pred_dist.to_csv(pred_dist_csv, header=["proportion"])
@@ -167,7 +167,7 @@ def main():
             rotate_xticks=True,
         )
 
-        # 2) Average probability distribution across target paintings
+        # 2) average probability distribution across target paintings
         prob_cols = [f"prob_{c}" for c in source_class_names]
         avg_probs = painting_df[prob_cols].mean(axis=0)
         avg_probs.index = [c.replace("prob_", "") for c in avg_probs.index]
@@ -183,7 +183,7 @@ def main():
             rotate_xticks=True,
         )
 
-        # 3a) Grouped distribution by target true class (argmax assignments)
+        # 3a) grouped distribution by target true class (argmax)
         grouped_pred = pd.crosstab(
             painting_df["true_category"],
             painting_df["pred_category"],
@@ -201,7 +201,7 @@ def main():
             save_path=out_dir / "grouped_predicted_distribution_by_target_class.png",
         )
 
-        # 3b) Grouped average probability distribution by target true class
+        # 3b) grouped average probability distribution by target true class
         grouped_avg_probs = painting_df.groupby("true_category")[prob_cols].mean().sort_index()
         grouped_avg_probs.columns = [c.replace("prob_", "") for c in grouped_avg_probs.columns]
         grouped_avg_probs_csv = out_dir / "grouped_average_probability_by_target_class.csv"
