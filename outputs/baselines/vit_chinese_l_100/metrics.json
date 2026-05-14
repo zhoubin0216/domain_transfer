@@ -1,0 +1,101 @@
+{
+  "experiment_name": "vit_chinese_l_100",
+  "config": {
+    "domain": "chinese",
+    "scale": "l",
+    "model": "vit",
+    "train_pct": 100,
+    "seed": 42,
+    "epochs": 50,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "hidden_dim1": 256,
+    "hidden_dim2": 128,
+    "dropout": 0.2
+  },
+  "data_summary": {
+    "num_train_patches": 5105,
+    "num_test_patches": 1310,
+    "num_train_paintings": 409,
+    "num_test_paintings": 103,
+    "class_names": [
+      "Song",
+      "Yuan",
+      "Ming",
+      "Qing"
+    ]
+  },
+  "train_patch_metrics": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "per_class_accuracy": {
+      "Song": 1.0,
+      "Yuan": 1.0,
+      "Ming": 1.0,
+      "Qing": 1.0
+    },
+    "confusion_matrix": [
+      [
+        460,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        827,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1801,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2017
+      ]
+    ]
+  },
+  "test_painting_metrics": {
+    "accuracy": 0.6407766990291263,
+    "macro_f1": 0.597922077922078,
+    "per_class_accuracy": {
+      "Song": 0.6,
+      "Yuan": 0.4375,
+      "Ming": 0.6756756756756757,
+      "Qing": 0.7
+    },
+    "confusion_matrix": [
+      [
+        6,
+        1,
+        3,
+        0
+      ],
+      [
+        2,
+        7,
+        2,
+        5
+      ],
+      [
+        2,
+        8,
+        25,
+        2
+      ],
+      [
+        1,
+        1,
+        10,
+        28
+      ]
+    ]
+  }
+}

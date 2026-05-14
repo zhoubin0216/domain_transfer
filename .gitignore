@@ -11,13 +11,8 @@ __pycache__/
 .vscode/
 .ipynb_checkpoints/
 
-# Outputs
-outputs/baselines/
-outputs/zero_shot/
-outputs/transfer/
-outputs/summary/
-
-# Large model files
+# Large model checkpoint files only
+outputs/**/model.pt
 *.pt
 *.pth
 *.ckpt

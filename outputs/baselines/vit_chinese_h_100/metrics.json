@@ -1,0 +1,101 @@
+{
+  "experiment_name": "vit_chinese_h_100",
+  "config": {
+    "domain": "chinese",
+    "scale": "h",
+    "model": "vit",
+    "train_pct": 100,
+    "seed": 42,
+    "epochs": 50,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "hidden_dim1": 256,
+    "hidden_dim2": 128,
+    "dropout": 0.2
+  },
+  "data_summary": {
+    "num_train_patches": 12491,
+    "num_test_patches": 3520,
+    "num_train_paintings": 409,
+    "num_test_paintings": 103,
+    "class_names": [
+      "Song",
+      "Yuan",
+      "Ming",
+      "Qing"
+    ]
+  },
+  "train_patch_metrics": {
+    "accuracy": 0.9985589624529662,
+    "macro_f1": 0.9985788693149891,
+    "per_class_accuracy": {
+      "Song": 0.99906191369606,
+      "Yuan": 0.9991416309012876,
+      "Ming": 0.9997041420118343,
+      "Qing": 0.9972036997203699
+    },
+    "confusion_matrix": [
+      [
+        2130,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        2328,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        3379,
+        0
+      ],
+      [
+        0,
+        8,
+        5,
+        4636
+      ]
+    ]
+  },
+  "test_painting_metrics": {
+    "accuracy": 0.5825242718446602,
+    "macro_f1": 0.5477341224176667,
+    "per_class_accuracy": {
+      "Song": 0.6,
+      "Yuan": 0.3125,
+      "Ming": 0.6216216216216216,
+      "Qing": 0.65
+    },
+    "confusion_matrix": [
+      [
+        6,
+        0,
+        4,
+        0
+      ],
+      [
+        2,
+        5,
+        5,
+        4
+      ],
+      [
+        1,
+        6,
+        23,
+        7
+      ],
+      [
+        1,
+        3,
+        10,
+        26
+      ]
+    ]
+  }
+}

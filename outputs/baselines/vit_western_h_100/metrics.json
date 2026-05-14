@@ -1,0 +1,101 @@
+{
+  "experiment_name": "vit_western_h_100",
+  "config": {
+    "domain": "western",
+    "scale": "h",
+    "model": "vit",
+    "train_pct": 100,
+    "seed": 42,
+    "epochs": 50,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "hidden_dim1": 256,
+    "hidden_dim2": 128,
+    "dropout": 0.2
+  },
+  "data_summary": {
+    "num_train_patches": 7276,
+    "num_test_patches": 2088,
+    "num_train_paintings": 424,
+    "num_test_paintings": 107,
+    "class_names": [
+      "Baroque",
+      "Impressionism",
+      "Post_Impressionism",
+      "Romanticism"
+    ]
+  },
+  "train_patch_metrics": {
+    "accuracy": 0.9997251236943375,
+    "macro_f1": 0.9997477509372412,
+    "per_class_accuracy": {
+      "Baroque": 1.0,
+      "Impressionism": 1.0,
+      "Post_Impressionism": 1.0,
+      "Romanticism": 0.9989106753812637
+    },
+    "confusion_matrix": [
+      [
+        1637,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2154,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1649,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        1834
+      ]
+    ]
+  },
+  "test_painting_metrics": {
+    "accuracy": 0.7289719626168224,
+    "macro_f1": 0.7091969441279273,
+    "per_class_accuracy": {
+      "Baroque": 0.9,
+      "Impressionism": 0.7555555555555555,
+      "Post_Impressionism": 0.5909090909090909,
+      "Romanticism": 0.7333333333333333
+    },
+    "confusion_matrix": [
+      [
+        9,
+        0,
+        1,
+        0
+      ],
+      [
+        4,
+        34,
+        3,
+        4
+      ],
+      [
+        0,
+        8,
+        13,
+        1
+      ],
+      [
+        4,
+        2,
+        2,
+        22
+      ]
+    ]
+  }
+}
